@@ -1,0 +1,140 @@
+ # Part B – Sorting Algorithms
+
+# -------------------------------------------------------
+# Bubble Sort – Student Names
+# -------------------------------------------------------
+def bubble_sort(names):
+    n = len(names)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if names[j] > names[j + 1]:
+                names[j], names[j + 1] = names[j + 1], names[j]
+    return names
+
+
+# -------------------------------------------------------
+# Insertion Sort – Test Scores
+# -------------------------------------------------------
+def insertion_sort(scores):
+    for i in range(1, len(scores)):
+        key = scores[i]
+        j = i - 1
+
+        while j >= 0 and scores[j] > key:
+            scores[j + 1] = scores[j]
+            j -= 1
+
+        scores[j + 1] = key
+
+    return scores
+
+
+# -------------------------------------------------------
+# Quick Sort – Book Prices (with recursive count)
+# -------------------------------------------------------
+def quick_sort(prices, count):
+    count[0] += 1  # Count every function call
+
+    if len(prices) <= 1:
+        return prices
+
+    pivot = prices[0]
+    left = [x for x in prices[1:] if x <= pivot]
+    right = [x for x in prices[1:] if x > pivot]
+
+    return quick_sort(left, count) + [pivot] + quick_sort(right, count)
+
+
+# -------------------------------------------------------
+# Menu Display
+# -------------------------------------------------------
+def show_menu():
+    print("\n========== SORTING MENU ==========")
+    print("1. Bubble Sort(Student Names)")
+    print("2. Insertion Sort(Test Scores)")
+    print("3. Quick Sort(Book Prices)")
+    print("4. Exit")
+    print("===================================")
+
+
+# -------------------------------------------------------
+# Main Program
+# -------------------------------------------------------
+def main():
+    print("Welcome to Sorting Algorithms Program!")
+
+    # Hardcoded lists 
+    student_names = [ "Karma", "Sonam", "Pema", "Tshering", "Nima", "Lhamo", "Chencho", "Sangay", "Dorji", "Dema", "Kezang", "Jigme", "Ugyen", "Chophel", "Yeshi" ]
+
+    test_scores = [ 78, 45, 92, 67, 88, 54, 73, 82, 91, 59, 76, 85, 48, 93, 71, 89, 57, 80, 69, 62]
+
+    book_prices = [ 450, 230, 678, 125, 890, 560, 340, 710, 199, 320, 480, 500, 299, 650, 999]
+
+    while True:
+        show_menu()
+        choice = input("Enter your choice (1-4): ")
+
+        # ----------------------------------------------------
+        # Bubble Sort – Student Names
+        # ----------------------------------------------------
+        if choice == "1":
+            print("\nOriginal Names:")
+            print(student_names)
+
+            sorted_list = bubble_sort(student_names.copy())
+
+            print("\nSorted Names (A–Z):")
+            print(sorted_list)
+
+        # ----------------------------------------------------
+        # Insertion Sort – Test Scores
+        # ----------------------------------------------------
+        elif choice == "2":
+            print("\nOriginal Test Scores:")
+            print(test_scores)
+
+            sorted_scores = insertion_sort(test_scores.copy())
+
+            print("\nSorted Scores:")
+            print(sorted_scores)
+
+            print("\nTop 5 Scores:")
+            for i, score in enumerate(sorted_scores[-5:][::-1], 1):
+                print(f"{i}. {score}")
+
+        # ----------------------------------------------------
+        # Quick Sort – Book Prices
+        # ----------------------------------------------------
+        elif choice == "3":
+            print("\nOriginal Book Prices:")
+            print(book_prices)
+
+            call_count = [0]  # store number of recursive calls
+
+            sorted_prices = quick_sort(book_prices.copy(), call_count)
+
+            print("\nSorted Book Prices:")
+            print(sorted_prices)
+            print(f"\nNumber of recursive calls: {call_count[0]}")
+
+        # ----------------------------------------------------
+        # Exit Program
+        # ----------------------------------------------------
+        elif choice == "4":
+            print("Thank you for using the sorting program!")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1–4.")
+
+        again = input("\nDo you want to sort again? (y/n): ").lower()
+        if again != 'y':
+            print("Goodbye!Thank you for your time")
+            break
+
+
+# -------------------------------------------------------
+# Run Program
+# -------------------------------------------------------
+if __name__ == "__main__":
+    main()

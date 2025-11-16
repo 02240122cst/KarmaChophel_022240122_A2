@@ -1,0 +1,122 @@
+# Linear Search
+# ----------------------------------------------------
+def linear_search(id_list, target):
+    comparisons = 0
+    for i in range(len(id_list)):
+        comparisons += 1
+        if id_list[i] == target:
+            return i + 1, comparisons   # return 1-indexed position
+    return None, comparisons
+
+
+# ----------------------------------------------------
+# Binary Search
+# ----------------------------------------------------
+def binary_search(score_list, target):
+    left = 0
+    right = len(score_list) - 1
+    comparisons = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+        comparisons += 1
+
+        if score_list[mid] == target:
+            return mid + 1, comparisons
+        elif target > score_list[mid]:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return None, comparisons
+
+
+# ----------------------------------------------------
+# Menu
+# ----------------------------------------------------
+def show_menu():
+    print("\n===== SEARCH MENU =====")
+    print("1. Linear Search (Student ID)")
+    print("2. Binary Search (Score)")
+    print("3. Exit")
+    print("========================")
+
+
+# ----------------------------------------------------
+# Main Program
+# ----------------------------------------------------
+def main():
+    print("Welcome to Searching Algorithm Program!")
+
+    # Hardcoded lists for assignment
+    student_ids = [ 1001, 1005, 1002, 1008, 1003, 1010, 1004, 1009, 1007, 1012, 1015, 1020, 1030, 1040, 1050, 1060, 1070, 1080, 1090, 1100 ]
+
+    sorted_scores = [ 45, 52, 58, 63, 67, 72, 75, 78, 82, 85, 88, 90, 92, 95, 98, 99, 100, 101, 103, 105 ]
+
+    while True:
+        show_menu()
+        choice = input("Enter choice (1-3): ")
+
+        # -----------------------------
+        # Linear Search Section
+        # -----------------------------
+        if choice == "1":
+            print("\nStudent ID List:")
+            print(student_ids)
+
+            try:
+                target = int(input("Enter Student ID to search: "))
+                pos, comps = linear_search(student_ids, target)
+
+                if pos:
+                    print(f"Student ID {target} found at position {pos}")
+                else:
+                    print("Student ID not found")
+
+                print(f"Comparisons made: {comps}")
+
+            except ValueError:
+                print("Please enter a valid number.")
+
+        # -----------------------------
+        # Binary Search Section
+        # -----------------------------
+        elif choice == "2":
+            print("\nSorted Scores:")
+            print(sorted_scores)
+
+            try:
+                target = int(input("Enter score to search: "))
+                pos, comps = binary_search(sorted_scores, target)
+
+                if pos:
+                    print(f"Score {target} found at position {pos}")
+                else:
+                    print("Score not found")
+
+                print(f"Comparisons made: {comps}")
+
+            except ValueError:
+                print("Please enter a valid number.")
+
+        # -----------------------------
+        # Exit Program
+        # -----------------------------
+        elif choice == "3":
+            print("Thank you for using the program!")
+            break
+
+        else:
+            print("Invalid choice. Choose between 1 and 3.")
+
+        again = input("\nSearch again? (y/n): ").lower()
+        if again != "y":
+            print("Goodbye!Thank you for your time")
+            break
+
+
+# ----------------------------------------------------
+# Run Program
+# ----------------------------------------------------
+if __name__ == "__main__":
+    main()
